@@ -1,0 +1,59 @@
+
+<section class="card">
+  <h2>Create a New Post</h2>
+  <form action="/posts" method="POST" class="grid-form">
+    <div>
+      <label for="author">Your Name</label>
+      <input id="author" name="author" type="text" required />
+    </div>
+    <div>
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" required />
+    </div>
+    <div class="full">
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="6" required></textarea>
+    </div>
+    <div class="full">
+      <button type="submit" class="btn primary">Publish</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>All Posts</h2>
+
+  <% if (posts.length === 0) { %>
+    <p class="muted">No posts yet. Be the first to write one!</p>
+  <% } %>
+
+  <ul class="post-list">
+    <% posts.forEach(function(post) { %>
+      <li class="post-item">
+        <article>
+          <header class="post-header">
+            <h3 class="post-title"><%= post.title %></h3>
+            <div class="post-meta">
+              <span>by <strong><%= post.author %></strong></span>
+              <span>•</span>
+              <span>created <%= formatDateTime(post.createdAt) %></span>
+              <% if (post.updatedAt) { %>
+                <span>•</span>
+                <span>updated <%= formatDateTime(post.updatedAt) %></span>
+              <% } %>
+            </div>
+          </header>
+
+          <div class="post-content">
+            <p><%= post.content %></p>
+          </div>
+
+          <form action="/posts/<%= post.id %>/delete" method="POST" class="post-actions">
+            <a class="btn" href="/posts/<%= post.id %>/edit">Edit</a>
+            <button type="submit" class="btn danger">Delete</button>
+          </form>
+        </article>
+      </li>
+    <% }); %>
+  </ul>
+</section>

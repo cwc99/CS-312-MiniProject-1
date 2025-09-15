@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'My Blog' %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="brand"><a href="/">My Blog</a></h1>
+        <p class="tagline">Write. Edit. Delete. All in the browser (no DB).</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <%- body %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <%= new Date().getFullYear() %> My Blog · Demo app (memory only)</small>
+      </div>
+    </footer>
+  </body>
+</html>
